@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        input {
+            width: 200px;
+            height: 50px;
+            font-size: 24px;
+            text-align: right;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 50px;
+            height: 50px;
+            font-size: 20px;
+            margin: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Simple Calculator</h1>
+    
+    <input type="text" id="screen" readonly>
+    <br>
+
+    <button onclick="addNumber('7')">7</button>
+    <button onclick="addNumber('8')">8</button>
+    <button onclick="addNumber('9')">9</button>
+    <button onclick="addOperator('+')">+</button>
+    <br>
+
+    <button onclick="addNumber('4')">4</button>
+    <button onclick="addNumber('5')">5</button>
+    <button onclick="addNumber('6')">6</button>
+    <button onclick="addOperator('-')">-</button>
+    <br>
+
+    <button onclick="addNumber('1')">1</button>
+    <button onclick="addNumber('2')">2</button>
+    <button onclick="addNumber('3')">3</button>
+    <button onclick="addOperator('*')">×</button>
+    <br>
+
+    <button onclick="addNumber('0')">0</button>
+    <button onclick="addNumber('.')">.</button>
+    <button onclick="clearScreen()">C</button>
+    <button onclick="addOperator('/')">÷</button>
+    <br>
+    
+<button onclick="backspace()">⌫</button>
+<button onclick="squareRoot()">√</button>
+<button onclick="percentage()">%</button>
+<button onclick="plusMinus()">±</button>
+
+    <button onclick="calculate()" style="width: 115px;">=</button>
+
+    <script>
+        let screen = document.getElementById('screen');
+
+        function addNumber(num) {
+            screen.value += num;
+        }
+
+        function addOperator(op) {
+            screen.value += op;
+        }
+
+        function clearScreen() {
+            screen.value = '';
+        }
+
+        function calculate() {
+            try {
+                let expression = screen.value.replace(/×/g, '*').replace(/÷/g, '/');
+                let result = eval(expression);
+                screen.value = result;
+            } catch(error) {
+                screen.value = 'Error';
+            }
+        }
+         function backspace() {
+            screen.value = screen.value.slice(0, -1);
+        }
+
+        function squareRoot() {
+            try {
+                let current = eval(screen.value);
+                screen.value = Math.sqrt(current);
+            } catch(e) {
+                screen.value = 'Error';
+            }
+        }
+
+        function percentage() {
+            try {
+                let current = eval(screen.value);
+                screen.value = current / 100;
+            } catch(e) {
+                screen.value = 'Error';
+                 }
+        }
+
+        function plusMinus() {
+            try {
+                let current = eval(screen.value);
+                screen.value = -current;
+            } catch(e) {
+                screen.value = 'Error';
+            }
+        }
+    </script>
+
+<a href="about.html">About Page</a>
+</body>
+</html>
